@@ -1,0 +1,131 @@
+console.log("====== WANDERLUST TRAVEL DSA DEMO ======");
+
+/* -------------------------
+1. ARRAY / LIST CONCEPT
+Used to store travel destinations
+------------------------- */
+
+let destinations = [
+    {place:"Bali", country:"Indonesia", cost:54000},
+    {place:"Paris", country:"France", cost:100000},
+    {place:"Kerala", country:"India", cost:37500},
+    {place:"Goa", country:"India", cost:29000},
+    {place:"Tokyo", country:"Japan", cost:125000}
+];
+
+console.log("Destination List (Array):");
+console.log(destinations);
+
+
+
+/* -------------------------
+2. STACK (LIFO)
+Used for Undo Booking
+------------------------- */
+
+class Stack{
+    constructor(){
+        this.stack=[];
+    }
+
+    push(data){
+        this.stack.push(data);
+        console.log("Booking added:",data);
+    }
+
+    pop(){
+        let removed=this.stack.pop();
+        console.log("Booking Cancelled:",removed);
+    }
+
+    display(){
+        console.log("Current Bookings:",this.stack);
+    }
+}
+
+let bookingStack=new Stack();
+
+bookingStack.push("Booked Trip to Bali");
+bookingStack.push("Booked Trip to Paris");
+
+bookingStack.pop();
+bookingStack.display();
+
+
+
+/* -------------------------
+3. QUEUE (FIFO)
+Used for Customer Booking Requests
+------------------------- */
+
+class Queue{
+    constructor(){
+        this.queue=[];
+    }
+
+    enqueue(data){
+        this.queue.push(data);
+        console.log("Booking Request Added:",data);
+    }
+
+    dequeue(){
+        let served=this.queue.shift();
+        console.log("Request Processed:",served);
+    }
+
+    display(){
+        console.log("Pending Requests:",this.queue);
+    }
+}
+
+let bookingQueue=new Queue();
+
+bookingQueue.enqueue("Ravi wants Goa Trip");
+bookingQueue.enqueue("Priya wants Kerala Trip");
+
+bookingQueue.dequeue();
+bookingQueue.display();
+
+
+
+/* -------------------------
+4. SEARCHING
+Find destination
+------------------------- */
+
+function searchDestination(place){
+
+    for(let i=0;i<destinations.length;i++){
+
+        if(destinations[i].place===place){
+            console.log("Destination Found:",destinations[i]);
+            return;
+        }
+
+    }
+
+    console.log("Destination Not Found");
+}
+
+searchDestination("Goa");
+
+
+
+/* -------------------------
+5. SORTING
+Sort destinations by cost
+------------------------- */
+
+function sortDestinations(){
+
+    destinations.sort((a,b)=>a.cost-b.cost);
+
+    console.log("Destinations Sorted By Cost:");
+    console.log(destinations);
+}
+
+sortDestinations();
+
+
+
+console.log("====== TRAVEL DSA DEMO COMPLETE ======");
